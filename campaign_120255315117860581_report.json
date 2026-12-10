@@ -1,0 +1,157 @@
+{
+    "Subscriptions": [],
+    "Off/On": "ACTIVE",
+    "Campaign": "XAUUSD | 24.10",
+    "Delivery": "ACTIVE",
+    "Actions": {
+        "link_click": "36",
+        "offsite_conversion.fb_pixel_custom": "52",
+        "post_reaction": "11",
+        "landing_page_view": "33",
+        "omni_landing_page_view": "33",
+        "post_engagement": "422",
+        "like": "1",
+        "post_interaction_gross": "14",
+        "page_engagement": "423",
+        "post_interaction_net": "14",
+        "post": "3",
+        "onsite_conversion.post_net_like": "11",
+        "video_view": "372"
+    },
+    "Attribution setting": [
+        {
+            "adset_id": "120255315117900581",
+            "adset_name": "XAUUSD | 28-65+ | C1",
+            "attribution_spec": [
+                {
+                    "event_type": "CLICK_THROUGH",
+                    "window_days": 7
+                },
+                {
+                    "event_type": "VIEW_THROUGH",
+                    "window_days": 1
+                },
+                {
+                    "event_type": "ENGAGED_VIDEO_VIEW",
+                    "window_days": 1
+                }
+            ]
+        }
+    ],
+    "Results": {
+        "action_type": "link_click",
+        "value": 36.0
+    },
+    "Reach": "2152",
+    "Frequency": "1.128253",
+    "Cost per result": {
+        "action_type": "link_click",
+        "value": 13.471111
+    },
+    "Budget": "Ad set daily total: 880.00",
+    "Amount spent": "484.96",
+    "Ends": [],
+    "Impressions": "2428",
+    "CPM (cost per 1,000 impressions)": "199.736409",
+    "Link clicks": "36",
+    "Shop clicks": 0,
+    "CPC (cost per link click)": "13.471111",
+    "CTR (link click-through rate)": "1.482702",
+    "Clicks (all)": "43",
+    "CTR (all)": "1.771005",
+    "CPC (all)": "11.27814",
+    "Landing page views": 33.0,
+    "Cost per landing page view": 14.695758,
+    "_all_actions": [
+        {
+            "action_type": "link_click",
+            "value": "36"
+        },
+        {
+            "action_type": "offsite_conversion.fb_pixel_custom",
+            "value": "52"
+        },
+        {
+            "action_type": "post_reaction",
+            "value": "11"
+        },
+        {
+            "action_type": "landing_page_view",
+            "value": "33"
+        },
+        {
+            "action_type": "omni_landing_page_view",
+            "value": "33"
+        },
+        {
+            "action_type": "post_engagement",
+            "value": "422"
+        },
+        {
+            "action_type": "like",
+            "value": "1"
+        },
+        {
+            "action_type": "post_interaction_gross",
+            "value": "14"
+        },
+        {
+            "action_type": "page_engagement",
+            "value": "423"
+        },
+        {
+            "action_type": "post_interaction_net",
+            "value": "14"
+        },
+        {
+            "action_type": "post",
+            "value": "3"
+        },
+        {
+            "action_type": "onsite_conversion.post_net_like",
+            "value": "11"
+        },
+        {
+            "action_type": "video_view",
+            "value": "372"
+        }
+    ],
+    "_all_cost_per_action": [
+        {
+            "action_type": "video_view",
+            "value": "1.303656"
+        },
+        {
+            "action_type": "post_engagement",
+            "value": "1.149194"
+        },
+        {
+            "action_type": "post_interaction_gross",
+            "value": "34.64"
+        },
+        {
+            "action_type": "link_click",
+            "value": "13.471111"
+        },
+        {
+            "action_type": "like",
+            "value": "484.96"
+        },
+        {
+            "action_type": "page_engagement",
+            "value": "1.146478"
+        },
+        {
+            "action_type": "offsite_start_trial_add_20_s_calls",
+            "value": "18.652308"
+        },
+        {
+            "action_type": "omni_landing_page_view",
+            "value": "14.695758"
+        },
+        {
+            "action_type": "landing_page_view",
+            "value": "14.695758"
+        }
+    ]
+}

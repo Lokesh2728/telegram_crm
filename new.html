@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>GOLD AUTOBOT – Free Gold Trading Telegram Community</title>
+    <meta name="description"
+        content="Join the free GOLD AUTOBOT Telegram community for gold market insights, MT5 automation updates and educational content. No profit guarantees.">
+    <meta name="theme-color" content="#080D19">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GOLD AUTOBOT – Free Telegram Community">
+    <meta property="og:description"
+        content="Gold market insights, MT5 automation updates and educational content. Free to join.">
+    <!-- <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg"> -->
+    <!-- FAVICON PLACEHOLDER: add favicon.png, then uncomment -->
+    <!-- <link rel="icon" href="favicon.png"> -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080D19'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='%23F5C451'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+    <style>
+        /* GOLD AUTOBOT one-screen card page. Edit colours in :root. */
+        :root {
+            --bg: #050507;
+            --card: #0e0e11;
+            --or1: #F5A30B;
+            --or2: #EA580C;
+            --yel: #FACC15;
+            --text: #fff;
+            --muted: #8B8D98;
+            --green: #22C55E
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%
+        }
+
+        body {
+            font-family: Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.45;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, .35) 0 1px, transparent 1.5px), radial-gradient(circle, rgba(255, 255, 255, .2) 0 1px, transparent 1.5px), linear-gradient(#12121a, #050507 60%);
+            background-size: 180px 230px, 260px 170px, 100% 100%;
+            background-position: 20px 40px, 90px 120px, 0 0
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--yel);
+            outline-offset: 3px;
+            border-radius: 14px
+        }
+
+        .wrap {
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom))
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 36px;
+            padding: clamp(16px, 3dvh, 28px) 16px 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(7px, 1.4dvh, 12px);
+            background: linear-gradient(180deg, #131316, var(--card));
+            border: 1px solid rgba(255, 255, 255, .09);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .6)
+        }
+
+        .logo {
+            width: clamp(70px, 11dvh, 92px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--yel), var(--or1) 50%, var(--or2));
+            padding: 4px;
+            box-shadow: 0 0 34px rgba(245, 163, 11, .35)
+        }
+
+        .logo::before {
+            content: "";
+            grid-area: 1/1;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #0b0b0e
+        }
+
+        .orb {
+            grid-area: 1/1;
+            width: 56%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #FFF3C9, #F5C451 35%, #A97A1F 72%, #4A3208);
+            box-shadow: 0 0 22px rgba(245, 196, 81, .55)
+        }
+
+        .logo-img {
+            width: clamp(70px, 11dvh, 92px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--or1);
+            box-shadow: 0 0 34px rgba(245, 163, 11, .35)
+        }
+
+        h1 {
+            font-size: clamp(1.9rem, 9vw, 2.5rem);
+            line-height: 1.12;
+            font-weight: 800;
+            letter-spacing: .07em
+        }
+
+        .sub {
+            color: var(--or1);
+            font-size: clamp(.95rem, 4.2vw, 1.15rem);
+            font-weight: 800;
+            letter-spacing: .2em;
+            margin-top: -4px
+        }
+
+        .pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .16em;
+            color: var(--yel)
+        }
+
+        .pill i {
+            width: 7px;
+            height: 7px;
+            background: var(--or1);
+            transform: rotate(45deg);
+            box-shadow: 0 0 10px var(--or1)
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 62px;
+            padding: 0 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: .02em;
+            font-size: clamp(.72rem, 3.4vw, .98rem);
+            white-space: nowrap;
+            color: #fff;
+            animation: shake 3.2s ease-in-out infinite;
+            background: linear-gradient(90deg, var(--or1), var(--or2));
+            box-shadow: 0 10px 34px rgba(234, 88, 12, .4);
+            position: relative;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 44px rgba(234, 88, 12, .55)
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 24px;
+            border: 1px solid rgba(245, 163, 11, .6);
+            animation: glow 2.8s ease-in-out infinite;
+            pointer-events: none
+        }
+
+        .ico {
+            width: 24px;
+            height: 24px;
+            flex: none
+        }
+
+        .arr {
+            width: 18px;
+            height: 18px;
+            flex: none
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(.98)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.03)
+            }
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: .84rem
+        }
+
+        .chip {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            color: #C9CBD6;
+            background: #18181c;
+            border: 1px solid rgba(255, 255, 255, .1);
+            padding: 9px 20px;
+            border-radius: 99px
+        }
+
+        .tiles {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px
+        }
+
+        .tiles li {
+            padding: 12px 4px;
+            border-radius: 16px;
+            background: #151518;
+            border: 1px solid rgba(255, 255, 255, .07)
+        }
+
+        .tiles b {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 800
+        }
+
+        .tiles span {
+            font-size: .6rem;
+            letter-spacing: .12em;
+            color: var(--muted)
+        }
+
+        .trust {
+            list-style: none;
+            padding: 10px 12px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            font-size: .78rem;
+            font-weight: 600;
+            color: #C9CBD6;
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 16px;
+            background: #09090b
+        }
+
+        .trust li {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .trust svg {
+            width: 16px;
+            height: 16px;
+            color: var(--green)
+        }
+
+        .disc {
+            width: 100%;
+            font-size: .7rem;
+            line-height: 1.5;
+            color: #9A9CA8;
+            text-align: left
+        }
+
+        .disc strong {
+            color: #fff
+        }
+
+        @media(min-width:600px) {
+            .card {
+                padding: 32px 26px 22px;
+                gap: 14px
+            }
+
+            .disc {
+                font-size: .74rem
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+
+        .chip b {
+            color: #FF5A00;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: .04em;
+            font-variant-numeric: tabular-nums
+        }
+
+        /* button shake: a short wiggle every few seconds, then rest */
+        @keyframes shake {
+
+            0%,
+            70%,
+            100% {
+                transform: translateX(0) rotate(0)
+            }
+
+            73% {
+                transform: translateX(-6px) rotate(-1.2deg)
+            }
+
+            76% {
+                transform: translateX(6px) rotate(1.2deg)
+            }
+
+            79% {
+                transform: translateX(-5px) rotate(-1deg)
+            }
+
+            82% {
+                transform: translateX(5px) rotate(1deg)
+            }
+
+            85% {
+                transform: translateX(-3px)
+            }
+
+            88% {
+                transform: translateX(3px)
+            }
+
+            91% {
+                transform: translateX(0)
+            }
+        }
+
+        .btn:hover {
+            animation-play-state: paused
+        }
+
+        /* white highlight that keeps moving around the timer pill (two shines on opposite sides) */
+        @property --b {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg
+        }
+
+        .chip::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1.5px;
+            pointer-events: none;
+            background: conic-gradient(from var(--b), rgba(255, 255, 255, 0) 0, #fff 7%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, .75) 57%, rgba(255, 255, 255, 0) 72%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: chipturn 3.5s linear infinite
+        }
+
+        @keyframes chipturn {
+            to {
+                --b: 360deg
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+        <section class="card">
+            <!-- LOGO: replace <div class="logo"> with <img class="logo-img" src="logo.png" alt="GOLD AUTOBOT logo" width="84" height="84"> -->
+            <div class="logo" aria-hidden="true"><span class="orb"></span></div>
+            <h1>GOLD AUTOBOT</h1>
+            <p class="sub">FOREX AUTOMATION</p>
+            <p class="pill"><i></i>FREE TELEGRAM COMMUNITY<i></i></p>
+            <a class="btn" href="#" target="_blank" rel="noopener" data-cta="hero"><svg class="ico" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path
+                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.9 6.9l-1.7 8c-.1.6-.5.7-1 .4l-2.6-1.9-1.3 1.2c-.1.1-.3.3-.5.3l.2-2.7 4.8-4.4c.2-.2 0-.3-.3-.1l-5.9 3.7-2.5-.8c-.6-.2-.6-.6.1-.8l9.9-3.8c.5-.2.9.1.8.9z"
+                        fill="currentColor" />
+                </svg><span>OPEN TELEGRAM &amp; JOIN NOW</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg></a>
+            <p class="lead">Gold market insights, MT5 automation updates and educational content.</p>
+            <p class="chip">OFFER ENDS IN: <b id="mktT">01:00</b></p>
+            <ul class="tiles">
+                <li><b>FREE</b><span>COMMUNITY</span></li>
+                <li><b>MT5</b><span>AUTOMATION</span></li>
+                <li><b>XAU</b><span>GOLD FOCUS</span></li>
+            </ul>
+            <ul class="trust">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>Free</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>Educational</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 8v5M12 16.5v.5M10.3 3.9L2.6 17.5A2 2 0 004.3 20.5h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>Risk aware</li>
+            </ul>
+            <p class="disc"><strong>Risk Disclaimer:</strong> Forex, CFDs, and leveraged trading products involve
+                substantial risk and may not be suitable for all investors. Trading can result in the loss of some or
+                all of your invested capital. Past performance and backtested results do not guarantee future results.
+                All content provided on this page and in the community is for informational and educational purposes
+                only and does not constitute financial or investment advice. Always assess your risk tolerance before
+                trading.</p>
+        </section>
+    </main>
+    <script>
+        /* ============ CONFIG: EDIT ONLY THIS BLOCK ============ */
+        const CONFIG = {
+            // 1) YOUR TELEGRAM INVITE LINK, e.g. "https://t.me/yourchannel" or "https://t.me/+AbCdEf123"
+            telegramUrl: "https://t.me/+ZOtmgFR-w1lhZDll",   // default link, used when utm_campaign is missing or not listed below
+            // Telegram link for each campaign. The page picks one using ?utm_campaign=camp1 / camp2 / camp3 / camp4 in the ad URL.
+            campaignLinks: {
+                camp1: "https://t.me/+ZOtmgFR-w1lhZDll",
+                camp2: "https://t.me/+GIUqvSxCRxc5N2M1",
+                camp3: "https://t.me/+lBTS2MAnUpZkNWM1",
+                camp4: "https://t.me/+m7r9M_iu2aRiZGE1"
+            },
+            // 2) YOUR META PIXEL ID (numbers only), e.g. "123456789012345". Leave "" to disable tracking.
+            pixelId: "3959840920920369",
+            // 3) Set true if your audience needs cookie consent (e.g. EU/UK). Tracking then waits until you call
+            //    window.grantTrackingConsent() from your consent banner. Set false only if consent is not required.
+            requireConsent: false
+        };
+        /* ======================================================= */
+
+        (function () {
+            "use strict";
+            var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+            var utms = {}, pixelReady = false, locked = false;
+
+            // Keep UTMs for this visit (saved in sessionStorage so they survive reloads)
+            try {
+                var q = new URLSearchParams(location.search);
+                UTM_KEYS.forEach(function (k) { if (q.get(k)) utms[k] = q.get(k); });
+                if (Object.keys(utms).length) sessionStorage.setItem("utms", JSON.stringify(utms));
+                else utms = JSON.parse(sessionStorage.getItem("utms") || "{}");
+            } catch (e) { }
+
+            // Choose the Telegram link from utm_campaign (falls back to the default link)
+            var campaign = (utms.utm_campaign || "").toLowerCase().trim();
+            var tgUrl = (CONFIG.campaignLinks && CONFIG.campaignLinks[campaign]) || CONFIG.telegramUrl;
+
+            // Point every CTA at the chosen Telegram URL
+            var ctas = document.querySelectorAll("[data-cta]");
+            ctas.forEach(function (a) {
+                a.href = tgUrl || "#";
+                a.target = "_blank";   // open Telegram in a new tab
+                a.rel = "noopener";
+                a.addEventListener("click", function (e) { onCta(e, a); });
+            });
+            if (!tgUrl) console.warn("GOLD AUTOBOT: set CONFIG.telegramUrl in script.js");
+
+            function loadPixel() {
+                if (pixelReady || !CONFIG.pixelId) return;
+                try {
+                    !function (f, b, e, v, n, t, s) {
+                        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+                        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+                        s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+                    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+                    fbq("init", CONFIG.pixelId);
+                    fbq("track", "PageView");
+                    pixelReady = true;
+                } catch (e) { console.warn("Pixel failed to load", e); }
+            }
+
+            // Call this from your cookie banner after the visitor accepts
+            window.grantTrackingConsent = loadPixel;
+            if (!CONFIG.requireConsent) loadPixel();
+
+            function onCta(e, a) {
+                if (!tgUrl) { e.preventDefault(); alert("Telegram link is not set yet (see script.js)."); return; }
+                if (locked) { e.preventDefault(); return; }   // blocks double-clicks / double events
+                locked = true; setTimeout(function () { locked = false; }, 1500);
+                // "Subscribe" here means CTA click, NOT a confirmed Telegram join.
+                try {
+                    if (pixelReady && window.fbq) {
+                        var data = Object.assign({ content_name: "telegram_cta_click", cta_position: a.dataset.cta, campaign: campaign || "default" }, utms);
+                        fbq("track", "Subscribe", data);
+                    }
+                } catch (err) { }
+            }
+        })();
+
+        /* ===== 1-minute countdown pill (loops) =====
+           Counts from 01:00 down to 00:00, then starts again from 01:00. Visual timer only.
+           To change the length, edit SECONDS. To remove it, delete this block and the <p class="chip"> line in index.html. */
+        (function () {
+            var T = document.getElementById("mktT"), SECONDS = 60;
+            if (!T) return;
+            var start = Date.now();
+            function show() {
+                var pos = Math.floor((Date.now() - start) / 1000) % (SECONDS + 1); // 00:00 shows for 1 second, then it restarts
+                var left = SECONDS - pos;
+                T.textContent = ("0" + Math.floor(left / 60)).slice(-2) + ":" + ("0" + (left % 60)).slice(-2);
+            }
+            show(); setInterval(show, 250);
+        })();
+
+        /* ===== Meta CAPI Visitor Tracking (captures fbclid, _fbp, campaign_id, invite_link) ===== */
+        (function () {
+            try {
+                var CRM_BACKEND_URL = "https://ls01t281-8000.inc1.devtunnels.ms"; // Replace with your public CRM backend URL
+                var p = new URLSearchParams(window.location.search);
+                var fbclid = p.get("fbclid");
+                var camp = p.get("campaign_id") || p.get("utm_campaign") || null;
+                var fbpMatch = document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/);
+                var fbp = fbpMatch ? decodeURIComponent(fbpMatch[1]) : null;
+                var cta = document.querySelector("a[data-cta]");
+                var inviteLink = cta && cta.getAttribute("href") && cta.getAttribute("href") !== "#" ? cta.getAttribute("href") : null;
+
+                fetch(CRM_BACKEND_URL + "/api/v1/tracking/visit", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        fbclid: fbclid,
+                        fbp: fbp,
+                        campaign_id: camp,
+                        invite_link: inviteLink
+                    })
+                }).catch(function () { });
+            } catch (e) { }
+        })();
+
+    </script>
+</body>
+
+</html>

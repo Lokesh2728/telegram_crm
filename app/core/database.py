@@ -1,5 +1,5 @@
 """Database connection and session factory using SQLAlchemy 2.0 async engine."""
-
+import ssl
 from collections.abc import AsyncGenerator
 from sqlalchemy import inspect, text
 from sqlalchemy.ext.asyncio import (
@@ -31,11 +31,19 @@ def create_engine_and_sessionmaker() -> tuple[AsyncEngine, async_sessionmaker[As
         connect_args["check_same_thread"] = False
         engine_kwargs["connect_args"] = connect_args
     else:
-        # MySQL / asyncmy configuration
+        # MySQL / asyncmy configuration with TiDB Cloud SSL
         engine_kwargs["pool_size"] = settings.DB_POOL_SIZE
         engine_kwargs["max_overflow"] = settings.DB_MAX_OVERFLOW
         engine_kwargs["pool_pre_ping"] = True
         engine_kwargs["pool_recycle"] = 3600
+
+        if "asyncmy" in db_url:
+            ssl_context = ssl.create_default_context(
+                cafile="/etc/secrets/tidb-ca.pem"
+            )
+            engine_kwargs["connect_args"] = {
+                "ssl": ssl_context
+            }
 
     engine = create_async_engine(db_url, **engine_kwargs)
     session_factory = async_sessionmaker(

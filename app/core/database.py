@@ -40,9 +40,7 @@ def create_engine_and_sessionmaker() -> tuple[AsyncEngine, async_sessionmaker[As
         if db_url.startswith("mysql+asyncmy://"):
             ca_path = "/etc/secrets/tidb-ca.pem"
 
-            ssl_context = ssl.create_default_context(
-                cafile=ca_path
-            )
+            ssl_context = ssl.create_default_context()
 
             engine_kwargs["connect_args"] = {
                 "ssl": ssl_context

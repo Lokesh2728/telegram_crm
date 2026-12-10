@@ -31,19 +31,26 @@ def create_engine_and_sessionmaker() -> tuple[AsyncEngine, async_sessionmaker[As
         connect_args["check_same_thread"] = False
         engine_kwargs["connect_args"] = connect_args
     else:
-        # MySQL / asyncmy configuration with TiDB Cloud SSL
+        # MySQL / TiDB Cloud TLS configuration
         engine_kwargs["pool_size"] = settings.DB_POOL_SIZE
         engine_kwargs["max_overflow"] = settings.DB_MAX_OVERFLOW
         engine_kwargs["pool_pre_ping"] = True
         engine_kwargs["pool_recycle"] = 3600
 
-        if "asyncmy" in db_url:
+        if db_url.startswith("mysql+asyncmy://"):
+            ca_path = "/etc/secrets/tidb-ca.pem"
+
             ssl_context = ssl.create_default_context(
-                cafile="/etc/secrets/tidb-ca.pem"
+                cafile=ca_path
             )
+
             engine_kwargs["connect_args"] = {
                 "ssl": ssl_context
             }
+        else:
+            raise ValueError(
+                "Expected mysql+asyncmy:// database URL for TiDB Cloud"
+            )
 
     engine = create_async_engine(db_url, **engine_kwargs)
     session_factory = async_sessionmaker(

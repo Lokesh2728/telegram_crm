@@ -38,10 +38,15 @@ def create_engine_and_sessionmaker() -> tuple[AsyncEngine, async_sessionmaker[As
         engine_kwargs["pool_recycle"] = 3600
 
         if db_url.startswith("mysql+asyncmy://"):
-            ca_path = "/etc/secrets/tidb-ca.pem"
-
             ssl_context = ssl.create_default_context()
-
+            if "ssl=false" in db_url.lower():
+                db_url = (
+                    db_url.replace("?ssl=false&", "?")
+                    .replace("?ssl=false", "")
+                    .replace("&ssl=false", "")
+                )
+                ssl_context.check_hostname = False
+                ssl_context.verify_mode = ssl.CERT_NONE
             engine_kwargs["connect_args"] = {
                 "ssl": ssl_context
             }

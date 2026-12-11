@@ -1,4 +1,23 @@
 services:
+  mysql:
+    image: mysql:8.0
+    container_name: telegram-crm-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: telegram_crm
+      MYSQL_USER: crm_user
+      MYSQL_PASSWORD: StrongPass@1234
+      MYSQL_ROOT_PASSWORD: RootPass@1234
+    ports:
+      - "127.0.0.1:3309:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   backend:
     build:
       context: ./backend
@@ -8,6 +27,9 @@ services:
       - ./backend/.env
     volumes:
       - ./backend/sessions:/app/sessions
+    depends_on:
+      mysql:
+        condition: service_healthy
 
   frontend:
     build:
@@ -18,3 +40,6 @@ services:
       - "5003:80"
     depends_on:
       - backend
+
+volumes:
+  mysql_data:

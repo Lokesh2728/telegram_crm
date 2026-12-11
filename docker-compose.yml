@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: telegram-crm-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/sessions:/app/sessions
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: telegram-crm-frontend
+    restart: unless-stopped
+    ports:
+      - "5003:80"
+    depends_on:
+      - backend
